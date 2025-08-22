@@ -1,0 +1,493 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  
+  body {
+    @apply bg-gray-50 text-gray-900;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+  
+  .btn-primary {
+    @apply bg-primary-600 hover:bg-primary-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+  }
+  
+  .btn-secondary {
+    @apply bg-gray-200 hover:bg-gray-300 text-gray-700 font-medium py-2 px-4 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2;
+  }
+  
+  .btn-danger {
+    @apply bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2;
+  }
+  
+  .btn-sm {
+    @apply px-3 py-1.5 text-sm;
+  }
+  
+  .input {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-colors duration-200;
+  }
+  
+  .input:disabled {
+    @apply bg-gray-100 cursor-not-allowed;
+  }
+  
+  .input.error {
+    @apply border-red-500 focus:ring-red-500;
+  }
+  
+  .select-field {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-colors duration-200 bg-white;
+  }
+  
+  .card {
+    @apply bg-white rounded-lg shadow-sm border border-gray-200 p-6;
+  }
+  
+  /* Enhanced form styles */
+  .form-group {
+    @apply space-y-2;
+  }
+  
+  .form-label {
+    @apply block text-sm font-medium text-gray-700;
+  }
+  
+  .form-error {
+    @apply text-red-500 text-sm flex items-center gap-1;
+  }
+  
+  .form-help {
+    @apply text-gray-500 text-sm;
+  }
+  
+  /* Tooltip styles */
+  .tooltip {
+    @apply relative inline-block;
+  }
+  
+  .tooltip-content {
+    @apply absolute z-10 px-3 py-2 text-sm text-white bg-gray-900 rounded-lg shadow-lg opacity-0 invisible transition-all duration-200;
+  }
+  
+  .tooltip:hover .tooltip-content {
+    @apply opacity-100 visible;
+  }
+  
+  /* Progress indicator styles */
+  .progress-step {
+    @apply flex items-center space-x-2;
+  }
+  
+  .progress-step.active {
+    @apply text-blue-600;
+  }
+  
+  .progress-step.completed {
+    @apply text-green-600;
+  }
+  
+  /* Equipment Management Styles - Blue Sidebar Theme */
+  .sidebar-item {
+    @apply flex items-center px-4 py-2 text-gray-200 hover:bg-navy-600 hover:text-white rounded-lg transition-colors duration-200 cursor-pointer;
+  }
+  
+  .sidebar-item.active {
+    @apply bg-blue-600 text-white border-r-2 border-blue-400;
+  }
+  
+  /* Equipment form styles */
+  .equipment-form {
+    @apply space-y-6;
+  }
+  
+  .equipment-form-section {
+    @apply bg-white rounded-lg shadow-sm border border-gray-200 p-6;
+  }
+  
+  .equipment-form-section h3 {
+    @apply text-lg font-medium text-gray-900 mb-4;
+  }
+  
+  .equipment-specs-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4;
+  }
+  
+  .equipment-spec-field {
+    @apply space-y-2;
+  }
+  
+  .equipment-spec-field label {
+    @apply block text-sm font-medium text-gray-700;
+  }
+  
+  .equipment-spec-field input,
+  .equipment-spec-field select {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+  }
+  
+  .equipment-spec-field .error {
+    @apply border-red-500 focus:ring-red-500;
+  }
+  
+  /* Equipment input field styles */
+  .input-field {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-colors duration-200;
+  }
+  
+  .input-field:disabled {
+    @apply bg-gray-100 cursor-not-allowed;
+  }
+  
+  .input-field.error {
+    @apply border-red-500 focus:ring-red-500;
+  }
+  
+  /* Dashboard and Primary Color System */
+  .primary-100 {
+    @apply bg-blue-100;
+  }
+  
+  .primary-200 {
+    @apply bg-blue-200;
+  }
+  
+  .primary-600 {
+    @apply text-blue-600;
+  }
+  
+  .primary-700 {
+    @apply text-blue-700;
+  }
+  
+  .border-primary-600 {
+    @apply border-blue-600;
+  }
+  
+  .progress-step.pending {
+    @apply text-gray-500;
+  }
+  
+  /* Collapsible section styles */
+  .collapsible-header {
+    @apply w-full flex items-center justify-between p-4 hover:bg-gray-50 rounded-lg transition-colors cursor-pointer;
+  }
+  
+  .collapsible-content {
+    @apply px-4 pb-4;
+  }
+  
+  /* Responsive grid improvements */
+  .form-grid {
+    @apply grid grid-cols-1 lg:grid-cols-2 gap-6;
+  }
+  
+  .form-grid-single {
+    @apply grid grid-cols-1 gap-6;
+  }
+  
+  /* Enhanced button group styles */
+  .btn-group {
+    @apply flex items-center space-x-3;
+  }
+  
+  /* Loading states */
+  .loading-spinner {
+    @apply w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin;
+  }
+  
+  .loading-overlay {
+    @apply absolute inset-0 bg-white bg-opacity-75 flex items-center justify-center rounded-lg;
+  }
+  
+  /* Status indicators */
+  .status-success {
+    @apply text-green-600 bg-green-50 border border-green-200 rounded-lg px-3 py-2;
+  }
+  
+  .status-warning {
+    @apply text-yellow-600 bg-yellow-50 border border-yellow-200 rounded-lg px-3 py-2;
+  }
+  
+  .status-error {
+    @apply text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2;
+  }
+  
+  /* Context header styles */
+  .context-header {
+    @apply bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-6 border border-blue-200;
+  }
+  
+  .context-breadcrumb {
+    @apply flex items-center space-x-2 text-sm;
+  }
+  
+  .context-breadcrumb-item {
+    @apply font-medium text-blue-900;
+  }
+  
+  .context-breadcrumb-separator {
+    @apply w-4 h-4 text-gray-400;
+  }
+  
+  /* Field group styles */
+  .field-group {
+    @apply bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden;
+  }
+  
+  .field-group-header {
+    @apply flex items-center justify-between p-4 hover:bg-gray-50 transition-colors cursor-pointer;
+  }
+  
+  .field-group-icon {
+    @apply text-xl mr-3;
+  }
+  
+  .field-group-title {
+    @apply text-lg font-medium text-gray-900;
+  }
+  
+  .field-group-count {
+    @apply text-sm text-gray-500;
+  }
+  
+  .field-group-content {
+    @apply px-4 pb-4;
+  }
+  
+  /* Enhanced input field styles */
+  .input-with-unit {
+    @apply flex gap-2;
+  }
+  
+  .input-field {
+    @apply flex-1;
+  }
+  
+  .unit-display {
+    @apply flex items-center px-3 bg-gray-100 border border-gray-300 rounded-md text-sm text-gray-700 min-w-[80px];
+  }
+  
+  /* Info icon styles */
+  .info-icon {
+    @apply w-4 h-4 text-gray-400 cursor-help;
+  }
+  
+  .info-tooltip {
+    @apply absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-900 text-white text-xs rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap z-10;
+  }
+  
+  .info-tooltip-arrow {
+    @apply absolute top-full left-1/2 transform -translate-x-1/2 border-4 border-transparent border-t-gray-900;
+  }
+
+  /* Step-wise form styles */
+  .step-card {
+    @apply bg-white rounded-lg border border-gray-200 shadow-sm transition-all duration-300;
+  }
+
+  .step-card.completed {
+    @apply border-green-300 bg-green-50;
+  }
+
+  .step-card.expanded {
+    @apply shadow-md border-blue-300;
+  }
+
+  .step-header {
+    @apply w-full flex items-center justify-between p-4 hover:bg-gray-50 rounded-lg transition-colors cursor-pointer;
+  }
+
+  .step-info {
+    @apply flex items-center space-x-4 flex-1;
+  }
+
+  .step-icon {
+    @apply w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600;
+  }
+
+  .step-content {
+    @apply flex-1;
+  }
+
+  .step-title {
+    @apply text-lg font-medium text-gray-900;
+  }
+
+  .step-description {
+    @apply text-sm text-gray-600 mt-1;
+  }
+
+  .selected-value {
+    @apply flex items-center space-x-2 mt-2 text-sm text-green-700 bg-green-100 px-3 py-1 rounded-md;
+  }
+
+  .step-actions {
+    @apply flex items-center space-x-2;
+  }
+
+  .step-content {
+    @apply px-4 pb-4;
+  }
+
+  /* Search container styles */
+  .search-container {
+    @apply relative mb-4;
+  }
+
+  .search-input {
+    @apply w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+  }
+
+  .search-container .search-icon {
+    @apply absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400;
+  }
+
+  /* Options list styles */
+  .options-list {
+    @apply max-h-60 overflow-y-auto space-y-1;
+  }
+
+  .option-item {
+    @apply w-full text-left px-3 py-2 rounded-lg hover:bg-blue-50 transition-colors flex items-center justify-between;
+  }
+
+  .option-item.selected {
+    @apply bg-blue-100 text-blue-900;
+  }
+
+  .option-item:hover {
+    @apply bg-blue-50;
+  }
+
+  /* Loading state styles */
+  .loading-state {
+    @apply flex items-center justify-center py-8 text-gray-600;
+  }
+
+  .loading-state .loading-spinner {
+    @apply mr-2;
+  }
+
+  /* No results styles */
+  .no-results {
+    @apply flex items-center justify-center py-8 text-gray-500 space-x-2;
+  }
+
+  /* Location grid styles */
+  .location-grid {
+    @apply grid grid-cols-1 md:grid-cols-3 gap-4;
+  }
+
+  .location-field {
+    @apply space-y-2;
+  }
+
+  .field-label {
+    @apply block text-sm font-medium text-gray-700;
+  }
+
+  .location-select {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+  }
+
+  /* Sticky summary banner styles */
+  .sticky-summary {
+    @apply sticky top-0 z-10 bg-white border-b border-gray-200 shadow-sm;
+  }
+
+  .summary-content {
+    @apply flex items-center justify-between py-4;
+  }
+
+  .summary-breadcrumb {
+    @apply flex items-center space-x-2 text-sm;
+  }
+
+  .summary-item {
+    @apply font-medium text-blue-900;
+  }
+
+  .summary-separator {
+    @apply w-4 h-4 text-gray-400;
+  }
+
+  .summary-status {
+    @apply flex items-center space-x-2;
+  }
+
+  /* Responsive improvements */
+  @media (max-width: 768px) {
+    .step-info {
+      @apply flex-col items-start space-x-0 space-y-2;
+    }
+
+    .step-header {
+      @apply flex-col items-start space-y-3;
+    }
+
+    .step-actions {
+      @apply w-full justify-end;
+    }
+
+    .location-grid {
+      @apply grid-cols-1;
+    }
+
+    .summary-breadcrumb {
+      @apply flex-wrap;
+    }
+  }
+
+  /* Animation improvements */
+  .step-card {
+    @apply transform transition-all duration-300;
+  }
+
+  .step-card:hover {
+    @apply transform scale-[1.02];
+  }
+
+  .step-card.expanded {
+    @apply transform scale-[1.01];
+  }
+
+  /* Enhanced focus states */
+  .step-header:focus {
+    @apply outline-none ring-2 ring-blue-500 ring-offset-2;
+  }
+
+  .option-item:focus {
+    @apply outline-none ring-2 ring-blue-500 ring-offset-1;
+  }
+
+  /* Accessibility improvements */
+  .step-card[aria-expanded="true"] {
+    @apply border-blue-300 shadow-md;
+  }
+
+  .step-card[aria-expanded="false"] {
+    @apply border-gray-200 shadow-sm;
+  }
+
+  /* Hide scrollbar while maintaining scroll functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;  /* Internet Explorer 10+ */
+    scrollbar-width: none;  /* Firefox */
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;  /* Safari and Chrome */
+  }
+} 
