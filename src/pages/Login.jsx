@@ -128,11 +128,7 @@ export default function Login() {
             )}
           </button>
 
-          <div className="text-xs text-white/80 text-center mt-2">
-            <p>Demo Credentials:</p>
-            <p>Email: manas@gmail.com</p>
-            <p>Password: Dataflask@123</p>
-          </div>
+          
         </form>
       </div>
     </div>
